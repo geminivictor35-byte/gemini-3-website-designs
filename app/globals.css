@@ -1,0 +1,60 @@
+@import "tailwindcss";
+
+:root {
+  /* Base */
+  --background: #ffffff;
+  --foreground: #171717;
+
+  /* Neura Palette */
+  --color-neura-purple: #8a2be2;
+  --color-neura-coral: #ff7f50;
+  --color-neura-dark: #1a1a1a;
+  --color-neura-gray: #f5f5f5;
+
+  /* Gradients */
+  --gradient-hero: linear-gradient(135deg, #fdfbfb 0%, #ebedee 100%);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-neura-purple: var(--color-neura-purple);
+  --color-neura-coral: var(--color-neura-coral);
+  --color-neura-dark: var(--color-neura-dark);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+
+  --animate-blob: blob 7s infinite;
+
+  @keyframes blob {
+    0% {
+      transform: translate(0px, 0px) scale(1);
+    }
+    33% {
+      transform: translate(30px, -50px) scale(1.1);
+    }
+    66% {
+      transform: translate(-20px, 20px) scale(0.9);
+    }
+    100% {
+      transform: translate(0px, 0px) scale(1);
+    }
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans), sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Utilities for animation delay which standard tailwind doesn't have by default as a utility class usually */
+@utility animation-delay-2000 {
+  animation-delay: 2s;
+}
+
+@utility animation-delay-4000 {
+  animation-delay: 4s;
+}
